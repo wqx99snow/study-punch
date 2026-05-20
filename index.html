@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="学习打卡">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/style.css">
+    <title>学习打卡</title>
+</head>
+<body>
+
+    <!-- ===== 主页 ===== -->
+    <main id="homeScreen">
+
+        <!-- 日期 -->
+        <header class="header">
+            <h1 id="dateText">加载中...</h1>
+        </header>
+
+        <!-- 进度条 -->
+        <section class="progress-section">
+            <div class="progress-bar">
+                <div class="progress-segment" id="segEnglish"></div>
+                <div class="progress-segment" id="segReading"></div>
+                <div class="progress-segment" id="segStudy"></div>
+            </div>
+            <p class="progress-label" id="progressLabel">今日打卡 0/3</p>
+        </section>
+
+        <!-- 固定任务 -->
+        <section class="section">
+            <h2 class="section-title">固定任务</h2>
+            <div class="task-card" id="taskEnglish">
+                <div class="task-info">
+                    <span class="task-name">英语</span>
+                    <span class="task-duration">30 分钟</span>
+                    <span class="task-status" id="statusEnglish">未开始</span>
+                </div>
+                <button class="btn-start" data-task="english">开始</button>
+            </div>
+            <div class="task-card" id="taskReading">
+                <div class="task-info">
+                    <span class="task-name">读书</span>
+                    <span class="task-duration">1 小时</span>
+                    <span class="task-status" id="statusReading">未开始</span>
+                </div>
+                <button class="btn-start" data-task="reading">开始</button>
+            </div>
+            <div class="task-card" id="taskStudy">
+                <div class="task-info">
+                    <span class="task-name">学习</span>
+                    <span class="task-duration">2 小时</span>
+                    <span class="task-status" id="statusStudy">未开始</span>
+                </div>
+                <button class="btn-start" data-task="study">开始</button>
+            </div>
+        </section>
+
+        <!-- 统计 -->
+        <section class="section">
+            <h2 class="section-title">打卡记录</h2>
+            <div class="stats-row">
+                <span>连续打卡：<strong id="streakDays">0</strong> 天</span>
+                <span>最长记录：<strong id="maxStreak">0</strong> 天</span>
+            </div>
+        </section>
+
+        <!-- 临时任务 -->
+        <section class="section">
+            <h2 class="section-title">临时任务</h2>
+            <div class="temp-task-form">
+                <input type="text" id="tempTaskName" placeholder="任务名称" maxlength="20">
+                <div class="temp-task-time">
+                    <input type="number" id="tempHours" placeholder="0" min="0" max="24" value="0">
+                    <span>小时</span>
+                    <input type="number" id="tempMinutes" placeholder="0" min="0" max="59" value="30">
+                    <span>分钟</span>
+                </div>
+                <button class="btn-temp" id="btnTempStart">开始计时</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== 倒计时页面 ===== -->
+    <main id="countdownScreen" class="hidden">
+
+        <div class="countdown-header">
+            <h2 id="countdownTaskName">英语</h2>
+        </div>
+
+        <div class="countdown-timer" id="countdownDisplay">00:00:00</div>
+
+        <div class="countdown-quote" id="quoteText">
+            每一次坚持，都是在给未来的自己铺路。
+        </div>
+
+        <div class="countdown-actions">
+            <button class="btn-pause" id="btnPause">暂停</button>
+            <button class="btn-abandon" id="btnAbandon">放弃打卡</button>
+        </div>
+
+    </main>
+
+    <script src="js/storage.js"></script>
+    <script src="js/quotes.js"></script>
+    <script src="js/timer.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

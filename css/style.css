@@ -1,0 +1,333 @@
+/* ===== 基础重置 ===== */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --blue: #5B9BD5;
+    --blue-light: #B3D9FF;
+    --bg: #F5F9FF;
+    --white: #FFFFFF;
+    --text: #333333;
+    --text-light: #888888;
+    --green: #5CB85C;
+    --orange: #F0AD4E;
+    --gray: #CCCCCC;
+    --radius: 10px;
+    --shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+body {
+    font-family: "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    min-height: -webkit-fill-available;
+    padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom) 16px;
+    overscroll-behavior: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* ===== 主页 ===== */
+.header {
+    text-align: center;
+    padding: 20px 0 16px;
+}
+
+.header h1 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+/* 进度条 */
+.progress-section {
+    text-align: center;
+    padding: 0 0 20px;
+}
+
+.progress-bar {
+    display: flex;
+    gap: 3px;
+    height: 22px;
+    width: 100%;
+    max-width: 360px;
+    margin: 0 auto 10px;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-segment {
+    flex: 1;
+    background: var(--gray);
+    border-radius: 3px;
+    transition: background 0.4s;
+}
+
+.progress-segment.done {
+    background: var(--blue);
+}
+
+.progress-label {
+    font-size: 13px;
+    color: var(--text-light);
+}
+
+/* 区块 */
+.section {
+    margin-bottom: 16px;
+}
+
+.section-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 10px;
+    padding-left: 4px;
+}
+
+/* 任务卡片 */
+.task-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    box-shadow: var(--shadow);
+}
+
+.task-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.task-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.task-duration {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.task-status {
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: #f0f0f0;
+    color: var(--text-light);
+}
+
+.task-status.in-progress {
+    background: #FFF3CD;
+    color: #856404;
+}
+
+.task-status.done {
+    background: #D4EDDA;
+    color: #155724;
+}
+
+/* 按钮 */
+.btn-start {
+    background: var(--blue);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    white-space: nowrap;
+}
+
+.btn-start:active {
+    background: #4A8AC4;
+}
+
+/* 统计 */
+.stats-row {
+    display: flex;
+    gap: 24px;
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    font-size: 14px;
+    box-shadow: var(--shadow);
+}
+
+.stats-row strong {
+    color: var(--blue);
+    font-size: 16px;
+}
+
+/* 临时任务 */
+.temp-task-form {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+}
+
+.temp-task-form input[type="text"] {
+    width: 100%;
+    border: 1.5px solid #ddd;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+    margin-bottom: 10px;
+    outline: none;
+    transition: border-color 0.2s;
+    font-family: inherit;
+}
+
+.temp-task-form input[type="text"]:focus {
+    border-color: var(--blue);
+}
+
+.temp-task-time {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: var(--text-light);
+}
+
+.temp-task-time input[type="number"] {
+    width: 56px;
+    border: 1.5px solid #ddd;
+    border-radius: 8px;
+    padding: 8px;
+    font-size: 14px;
+    text-align: center;
+    outline: none;
+    font-family: inherit;
+}
+
+.temp-task-time input[type="number"]:focus {
+    border-color: var(--blue);
+}
+
+.btn-temp {
+    width: 100%;
+    background: var(--blue);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 0;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-temp:active {
+    background: #4A8AC4;
+}
+
+/* ===== 倒计时页面 ===== */
+#countdownScreen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    min-height: -webkit-fill-available;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+#countdownScreen.hidden {
+    display: none;
+}
+
+.countdown-header h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 30px;
+}
+
+.countdown-timer {
+    font-family: "SF Mono", "Consolas", "Menlo", monospace;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--blue);
+    margin-bottom: 30px;
+    letter-spacing: 4px;
+}
+
+.countdown-quote {
+    font-size: 14px;
+    color: var(--text-light);
+    line-height: 1.7;
+    max-width: 280px;
+    padding: 20px 24px;
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 40px;
+    transition: opacity 0.5s;
+}
+
+.countdown-actions {
+    display: flex;
+    gap: 16px;
+}
+
+.btn-pause {
+    background: var(--blue);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 32px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-pause:active {
+    background: #4A8AC4;
+}
+
+.btn-abandon {
+    background: transparent;
+    color: var(--text-light);
+    border: 1.5px solid #ddd;
+    border-radius: 10px;
+    padding: 12px 24px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-abandon:active {
+    background: #fee;
+    border-color: #e88;
+    color: #c44;
+}
+
+/* ===== 隐藏/显示 ===== */
+.hidden {
+    display: none !important;
+}
+
+/* ===== iOS 适配 ===== */
+@supports (-webkit-touch-callout: none) {
+    body {
+        padding-bottom: calc(env(safe-area-inset-bottom) + 20px);
+    }
+}
